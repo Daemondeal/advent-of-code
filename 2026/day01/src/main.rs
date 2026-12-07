@@ -61,6 +61,6 @@ fn solve_b(input: &str) -> i64 {
 
     let mut vals: Vec<(i64, i64)> = counter.into_iter().collect();
 
-    vals.sort_unstable_by(|a, b| a.1.cmp(&b.1));
+    vals.sort_unstable_by_key(|a| a.1);
     vals.iter().map(|(id, _)| id).take(3).product()
 }

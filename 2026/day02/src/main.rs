@@ -39,7 +39,7 @@ fn solve_a(input: &str) -> i64 {
 }
 
 fn solve_b(input: &str) -> i64 {
-    let mut counts = vec![0, 0, 0, 0, 0, 0];
+    let mut counts = [0, 0, 0, 0, 0, 0];
     let seq = "roygbv";
 
     for ch in input.trim().chars() {

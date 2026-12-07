@@ -64,9 +64,7 @@ fn to_grid(input: &str) -> Vec<Vec<i64>> {
     let mut connections = HashMap::new();
 
     for (start, end) in &graph.edges {
-        if !connections.contains_key(&start) {
-            connections.insert(start, vec![]);
-        }
+        connections.entry(start).or_insert_with(std::vec::Vec::new);
 
         connections.get_mut(&start).unwrap().push(end);
     }
@@ -137,11 +135,11 @@ fn to_grid(input: &str) -> Vec<Vec<i64>> {
                 let next_node = *connections[&node]
                     .iter()
                     .find(|x| {
-                        !already_picked.contains(&x) && (side.contains(x) || corners.contains(x))
+                        !already_picked.contains(x) && (side.contains(x) || corners.contains(x))
                     })
                     .unwrap();
 
-                grid[y as usize][pos as usize] = *next_node;
+                grid[y][pos as usize] = *next_node;
                 already_picked.insert(*next_node);
                 node = *next_node;
             }
@@ -149,7 +147,6 @@ fn to_grid(input: &str) -> Vec<Vec<i64>> {
             let prev_connections = to_hash(&connections[&grid[y - 1][0]]);
             let mut node = *corners
                 .intersection(&prev_connections)
-                .into_iter()
                 .next()
                 .unwrap();
 
@@ -181,7 +178,7 @@ fn solve_a(input: &str) -> i64 {
     let grid = to_grid(input);
     let l = grid.len();
 
-    let mid = (l / 2) as usize;
+    let mid = l / 2;
     grid[mid][mid]
 }
 

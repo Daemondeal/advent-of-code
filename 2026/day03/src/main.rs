@@ -31,11 +31,11 @@ impl Map {
     }
 
     fn width(&self) -> i64 {
-        return self.m[0].len() as i64;
+        self.m[0].len() as i64
     }
 
     fn height(&self) -> i64 {
-        return self.m.len() as i64;
+        self.m.len() as i64
     }
 
     fn is_set(&self, x: i64, y: i64) -> bool {
@@ -87,7 +87,7 @@ fn solve_b(input: &str) -> i64 {
                 continue;
             }
 
-            for s in 1..max_side as i64 {
+            for s in 1..max_side {
                 for min in 0..s {
                     let maj = s - min;
 
